@@ -1,8 +1,7 @@
-class Carte:
-    
-    COULEURS = ["Coeur", "Trèfle", "Carreau", "Pique"]
-    FORMES = [2, 3, 4, 5, 6, 7, 8, 9, 10, "Valet", "Dame", "Roi", "As"]
+COULEURS = ["Coeur", "Trèfle", "Carreau", "Pique"]
+FORMES = [2, 3, 4, 5, 6, 7, 8, 9, 10, "Valet", "Dame", "Roi", "As"]
 
+class Carte:
     def __init__(self, couleur, forme):
         self.couleur = couleur
         self.forme = forme

@@ -1,38 +1,45 @@
-import tkinter as tk
-from tkinter import messagebox, Button
+# Import important
 from deck import Deck
-from carte import Carte
 from black_jack import Blackjack
 
-class MainApp(tk.Tk):
-    def __init__(self, deck):
-        super().__init__()
-        self.deck = deck
-        self.title("Jeux de Cartes")
-        self.geometry("300x200")
-        
-        self.blackjack_button = Button(self, text="Blackjack", command=self.start_blackjack)
-        self.bataille_descartes_button = Button(self, text="Bataille des cartes", command=self.start_bataille_descartes)
-        
-        self.blackjack_button.pack(pady=10)
-        self.bataille_descartes_button.pack(pady=10)
+# Fonction pour lancer le black jack avec comme paramètre le deck
+def lancer_blackjack(deck):
+    while True:
+        deck.reinitialiser()
+        partie = Blackjack(deck, solde_initial=100)
+        partie.jouer()
 
-    def start_blackjack(self):
-        if not hasattr(self, 'blackjack_game'):
-            self.blackjack_game = Blackjack(self.deck)
+        print(f"\nSolde final : {partie.solde} €")
+        while True:
+            choix = input("Voulez-vous démarrer une nouvelle partie de Blackjack ? (o/n) : ").strip().lower()
+            if choix in ("o", "oui"):
+                break
+            elif choix in ("n", "non"):
+                return
+            else:
+                print("Répondez par 'o' (oui) ou 'n' (non).")
+
+# Menu principal, la ou l'on choisi le jeux 
+def menu_principal():
+    deck = Deck()
+
+    while True:
+        print("\n=== JEUX DE CARTES ===")
+        print("1. Blackjack")
+        print("2. Bataille des cartes (bientôt disponible)")
+        print("0. Quitter")
+
+        choix = input("Votre choix : ").strip()
+
+        if choix == "1":
+            lancer_blackjack(deck)
+        elif choix == "2":
+            print("\nBataille des cartes n'est pas encore implémentée.")
+        elif choix == "0":
+            print("\nÀ bientôt !")
+            break
         else:
-            messagebox.showinfo("Erreur", "Un jeu est déjà en cours.")
-        
-    def start_bataille_descartes(self):
-        if not hasattr(self, 'bataille_descartes_game'):
-            # Implémentation de Bataille des cartes ici
-            messagebox.showinfo("Non implémenté", "Bataille des cartes n'est pas encore implémentée.")
-        else:
-            messagebox.showinfo("Erreur", "Un jeu est déjà en cours.")
+            print("\nChoix invalide, veuillez entrer 1, 2 ou 0.")
 
 if __name__ == "__main__":
-    deck = Deck()
-    deck.melanger()
-    
-    app = MainApp(deck)
-    app.mainloop()
+    menu_principal()
